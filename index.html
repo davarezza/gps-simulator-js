@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPS Simulation Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-6">
+    <h1 class="text-2xl font-semibold mb-4 text-gray-800">GPS Monitoring dan Manajemen Kendaraan Dinas Kampus</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="p-3 bg-white rounded-xl shadow">
+            <p class="text-gray-500 text-sm">Total Kendaraan</p>
+            <p id="totalVehicles" class="text-3xl font-semibold">0</p>
+        </div>
+
+        <div class="p-3 bg-white rounded-xl shadow">
+            <p class="text-gray-500 text-sm">Rata Rata Kecepatan</p>
+            <p id="avgSpeed" class="text-3xl font-semibold">0 km/jam</p>
+        </div>
+
+        <div class="p-3 bg-white rounded-xl shadow">
+            <p class="text-gray-500 text-sm">Area Pemantauan</p>
+            <p class="text-xl font-semibold">Kota Malang sekitar UM</p>
+        </div>
+
+        <div class="p-3 bg-white rounded-xl shadow">
+            <p class="text-gray-500 text-sm">Status Sistem</p>
+            <p class="text-xl font-semibold text-green-600">Aktif</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white p-4 rounded-xl shadow">
+            <h2 class="text-xl font-semibold mb-3">Peta Lokasi Kendaraan</h2>
+            <div id="map" class="w-full h-96 rounded-lg"></div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow">
+            <h2 class="text-xl font-semibold mb-3">Data Kendaraan</h2>
+            <table class="w-full text-left text-sm">
+                <thead>
+                    <tr class="border-b">
+                        <th class="p-2">ID</th>
+                        <th class="p-2">Latitude</th>
+                        <th class="p-2">Longitude</th>
+                        <th class="p-2">Kecepatan</th>
+                    </tr>
+                </thead>
+                <tbody id="vehicleTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
